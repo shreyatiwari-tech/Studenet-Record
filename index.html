@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #234;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            width: 90%;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background: #2457a7;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #aaa;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #2457a7;
+            color: white;
+        }
+
+        .delete {
+            background: #d62828;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Management System</h1>
+
+    <h3>Add Student Details</h3>
+
+    <input type="number" id="roll" placeholder="Enter Roll Number">
+    <input type="text" id="name" placeholder="Enter Student Name">
+    <input type="text" id="course" placeholder="Enter Course">
+    <input type="number" id="marks" placeholder="Enter Marks">
+
+    <button onclick="addStudent()">Add Student</button>
+
+    <h3>Search Student</h3>
+
+    <input type="text" id="search" 
+    placeholder="Search by Name or Roll Number"
+    oninput="showStudents()">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Roll No.</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Marks</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentList"></tbody>
+    </table>
+
+</div>
+
+<script>
+
+    let students = [];
+
+    function addStudent() {
+
+        let roll = document.getElementById("roll").value;
+        let name = document.getElementById("name").value;
+        let course = document.getElementById("course").value;
+        let marks = document.getElementById("marks").value;
+
+        if (roll === "" || name === "" ||
+            course === "" || marks === "") {
+            alert("Please fill all details");
+            return;
+        }
+
+        if (students.some(s => s.roll === roll)) {
+            alert("Roll Number already exists!");
+            return;
+        }
+
+        if (Number(marks) < 0 || Number(marks) > 100) {
+            alert("Marks must be between 0 and 100");
+            return;
+        }
+
+        students.push({
+            roll: roll,
+            name: name,
+            course: course,
+            marks: marks
+        });
+
+        document.getElementById("roll").value = "";
+        document.getElementById("name").value = "";
+        document.getElementById("course").value = "";
+        document.getElementById("marks").value = "";
+
+        showStudents();
+    }
+
+    function showStudents() {
+
+        let list = document.getElementById("studentList");
+        let search = document.getElementById("search").value.toLowerCase();
+
+        list.innerHTML = "";
+
+        students.forEach((student, index) => {
+
+            if (student.name.toLowerCase().includes(search) ||
+                student.roll.toLowerCase().includes(search)) {
+
+                list.innerHTML += `
+                    <tr>
+                        <td>${student.roll}</td>
+                        <td>${student.name}</td>
+                        <td>${student.course}</td>
+                        <td>${student.marks}</td>
+                        <td>
+                            <button class="delete"
+                            onclick="deleteStudent(${index})">
+                            Delete
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }
+        });
+    }
+
+    function deleteStudent(index) {
+        students.splice(index, 1);
+        showStudents();
+    }
+
+</script>
+
+</body>
+</html>
