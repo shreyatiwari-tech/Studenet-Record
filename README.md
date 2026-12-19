@@ -1,1 +1,1 @@
-# Studenet-Record
+# Student-Record
